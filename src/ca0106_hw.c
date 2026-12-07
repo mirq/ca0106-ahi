@@ -683,12 +683,15 @@ void ca_chip_shutdown(struct CAHw *hw)
 }
 
 /*
- * The WM8775 is write-only, so input and gain are mirrored in an unused
- * indexed register (0x0f, channel 3; "0x9 to 0xf unused") to let cactl and
- * ca0106.audio share them.  Format: $CA << 24 | input << 16 | gl << 8 | gr.
+ * The WM8775 is write-only, so input and gain are mirrored in a chip
+ * register to let cactl and ca0106.audio share them.  The "unused" 0x09-0x0f
+ * always read 0 on the SB0570; CAPTURE_DMA_ADDR of capture channels 2/3,
+ * which are never started, keep all 32 bits.
+ * Format: $CA << 24 | input << 16 | gl << 8 | gr.
  */
-#define STATE_REG   0x0f
+#define STATE_REG   CAPTURE_DMA_ADDR
 #define STATE_CH    3
+#define STATS_CH    2
 
 static void ca_save_state(struct CAHw *hw)
 {
@@ -696,15 +699,15 @@ static void ca_save_state(struct CAHw *hw)
                  ((ULONG)hw->gain_l << 8) | hw->gain_r);
 }
 
-/* driver statistics for cactl STATUS: reg 0x0e ch3 = underruns<<16 | overloads */
+/* driver statistics for cactl STATUS: underruns<<16 | overloads */
 void ca_debug_counters(struct CAHw *hw, ULONG underruns, ULONG overloads)
 {
-    ca_ptr_write(hw, 0x0e, STATE_CH, ((underruns & 0xffff) << 16) | (overloads & 0xffff));
+    ca_ptr_write(hw, STATE_REG, STATS_CH, ((underruns & 0xffff) << 16) | (overloads & 0xffff));
 }
 
 ULONG ca_read_debug_counters(struct CAHw *hw)
 {
-    return ca_ptr_read(hw, 0x0e, STATE_CH);
+    return ca_ptr_read(hw, STATE_REG, STATS_CH);
 }
 
 BOOL ca_load_state(struct CAHw *hw)

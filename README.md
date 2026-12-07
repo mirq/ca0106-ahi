@@ -92,6 +92,8 @@ header) and add to `S:User-Startup`:
 cactl INPUT=AUX MONITOR=0
 ```
 
+Using the blue Line In jack on the back panel instead: `cactl INPUT=LINE MONITOR=0`.
+
 This initialises the card at boot and mixes the Aux input into the line output
 at 0 dB, with no AHI program running. When an AHI program opens a CA0106
 mode, AHI applies the **Monitor volume** and **Input** from Prefs/AHI, so set

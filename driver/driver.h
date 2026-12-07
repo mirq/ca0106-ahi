@@ -18,9 +18,9 @@
 
 #define LIB_NAME        "ca0106.audio"
 #define LIB_VERSION     4
-#define LIB_REVISION    3
-#define LIB_DATE        "27.11.2026"
-#define LIB_IDSTRING    "ca0106.audio 4.3 (" LIB_DATE ") Audigy SE (CA0106) via openpci"
+#define LIB_REVISION    4
+#define LIB_DATE        "07.12.2026"
+#define LIB_IDSTRING    "ca0106.audio 4.4 (" LIB_DATE ") Audigy SE (CA0106) via openpci"
 
 struct CABase
 {

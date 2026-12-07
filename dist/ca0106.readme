@@ -2,7 +2,7 @@ Short:        AHI driver for SB Audigy SE (CA0106)
 Author:       Mirq
 Uploader:     mirziom@gmail.com (Mirq)
 Type:         driver/audio
-Version:      4.3
+Version:      4.4
 Architecture: m68k-amigaos >= 3.0.0
 Requires:     driver/audio/ahiusr_4.18.lha, driver/other/openpci68k.lha
 Distribution: Aminet
@@ -49,6 +49,8 @@ card's Aux input and add to S:User-Startup:
 
   cactl INPUT=AUX MONITOR=0
 
+(blue Line In jack on the back panel instead: cactl INPUT=LINE MONITOR=0)
+
 Known limitations
 -----------------
 - 44.1 kHz is not offered: the CA0106 analog DAC path does not support it
@@ -68,6 +70,13 @@ problem (Guru number, which program, cold boot or warm reset).
 
 History
 -------
+4.4 (07.12.2026)
+- The selected input (Line/Mic/Aux/CD) and gain are kept between cactl
+  and AHI programs. Before, every AHI program switched the input back
+  to Aux, so Paula through the blue Line In jack went silent as soon as
+  a player started
+- cactl 0.3: the driver statistics in STATUS work
+
 4.3 (27.11.2026)
 - DMA memory is checked when AHI opens the card: every page must be
   where the card will look for it on the PCI bus, and data written by
